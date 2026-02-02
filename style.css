@@ -1,0 +1,1046 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+    width: 100%;
+    /* background-color: red; */
+}
+
+.video-container{
+    background-image: url('/hero-img.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    padding-bottom: 70px;
+    z-index: -1;
+    padding-top: 20px;
+}
+
+.nav-bar{
+    width: 95%;
+    height: 90px;
+    background-color: rgba(197, 191, 191, 0.3);
+    display: flex;
+    align-items: center;
+    margin: auto;
+    gap: 50px;
+    border-radius: 20px;
+}
+
+.solace-page-container{
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    width: 50%;
+    justify-content: space-between;
+    margin-left: 90px;
+}
+
+.page-container{
+    width: 250px;
+    display: flex;
+    gap: 20px;
+}
+
+.page-container > a{
+    color: white;
+    font-family: 'Roboto';
+    font-weight: 500;
+}
+
+.get-country-container{
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.selected{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left:15px;
+    cursor: pointer;
+}
+
+li{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lang-menu{
+    display: flex;
+    flex-direction: column;
+    gap:15px;
+    margin-top: 15px;
+    display: none;
+    background-color: rgba(192, 192, 192, 0.51);
+    width: 100%;
+    padding: 15px;
+    padding-left: 20px;
+    padding-right: 25px;
+    border-radius: 5px;
+}
+
+.lang-dropdown{
+    width: 140px;
+    background:rgb(161, 158, 158);
+    display: flex;
+    border-radius: 10px;
+    padding: 10px;
+    font-family: roboto;
+    height: 50px;
+    z-index: 9999;
+}
+
+.lang-item{
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-top: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    cursor: pointer;
+}
+
+.lang-item > h4{
+    font-size: 18px;
+}
+
+.get-started-container{
+    background-color: blue;
+    display: flex;
+    justify-content:space-between;
+    color: white;
+    font-family: roboto;
+    gap: 30px;
+    align-items: center;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.get-started-container:hover{
+    background: #0c0b0e;
+}
+
+.img-solace-2{
+    display: flex;
+    justify-content: center;
+}
+
+.optimize{
+    width: 80%;
+    display: flex;
+    justify-content: space-between;
+    margin: auto;
+}
+
+.optima-text{
+    width: 20%;
+    color: white;
+    font-family: 'sans serif';
+}
+
+.percentage-container{
+    display: flex;
+    flex-direction: column;
+}
+
+.circle-percent {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: conic-gradient(#4CAF50 0% 76%, #e0e0e0 76% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fillProgress 2s ease-out;
+}
+
+@keyframes fillProgress {
+    from {
+        background: conic-gradient(#4CAF50 0% 0%, #e0e0e0 0% 100%);
+    }
+    to {
+        background: conic-gradient(#4CAF50 0% 76%, #e0e0e0 76% 100%);
+    }
+}
+
+.circle-percent::before {
+    content: '';
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: white;
+}
+
+.inner-cicrle {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inner-cicrle h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.percentage-text{
+    width:330px;
+    color: white;
+    font-family: 'sans serif';
+}
+
+.workers-container{
+    width: 80%;
+    display: flex;
+    gap: 10px;
+    margin: auto;
+    margin-top: 70px;
+}
+
+.loyal-customer{
+    padding: 20px;
+    background-color: gray;
+    display: flex;
+    border-radius: 20px;
+}
+
+.our-customer{
+    display: flex;
+    width: 150px;
+    flex-direction: column;
+    margin-right: -20px;
+    gap: 10px;
+    margin-top: auto;
+    color: white;
+}
+
+.loyal-num{
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: -70px;
+}
+
+.clean-panel{
+    background-image: url("/org-clean.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    width: 320px;
+}
+
+.clean-text{
+    font-size: 20px;
+    font-family: sans-serif;
+    color: white;
+    margin-top: 50px;
+    margin-left:30px;
+    text-shadow: 1px 1px black;
+}
+
+.repair-panel{
+    background-image: url('/repair-org.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+}
+
+.repair-text{
+    font-size: 20px;
+    font-family: sans-serif;
+    color: white;
+    margin-top: 50px;
+    margin-left:30px;
+    text-shadow: 1px 1px black;
+}
+
+.about-solace{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to top, blue, lightblue);
+    padding-top:50px;
+    padding-bottom: 50px;
+}
+
+.inner-about-container{
+    width: 85%;
+    padding-top:50px;
+    display: flex;
+    justify-content: space-between;
+    background:cover;
+}
+
+.about-text{
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: white;
+    font-family: 'sans-serif';
+}
+
+.about-cards-con{
+    display: flex;
+    width: 50%;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    max-height: 700px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    flex-shrink: 0;
+    min-height: 0;
+    flex: 1;
+}
+
+.the-cards{
+    width: 90%;
+    background: rgba(128, 128, 128, 0.397);
+    padding: 30px;
+    border-radius: 20px;
+}
+
+
+.brightness{
+    display: flex;
+    align-items: center;
+    padding-top: 40px;
+    gap: 15px;
+    width:80%;
+}
+
+.the-card-para{
+    width: 90%;
+    font-size:20px;
+    font-family: 'sans-serif';
+    padding-top:30px;
+}
+.the-card-para>p{
+font-size: 30px;
+}
+
+.gallery-section{
+    display: flex;
+    background: #0c0b0e;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding-bottom: 70px;
+}
+
+.service-wrap{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    margin-top: 50px;
+    gap: 30px;
+    align-items: center;
+    padding-bottom: 50px;
+}
+
+.our-service{
+    width: 200px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color:white;
+    font-family: 'sans-serif';
+    border-radius: 30px;
+    border-style: groove;
+    margin-top: 50px;
+}
+
+.service-head{
+    width: 450px;
+    color: white;
+    font-family: 'sans-serif';
+}
+
+.maintainance-container{
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.card-content{
+    width: 270px;
+    color: white;
+    font-family: 'sans-serif';
+    align-items: center;
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 10px;
+}
+
+p{
+    font-family: 'sans-serif';
+    font-size: 20px;
+    color: rgba(245, 245, 245, 0.363);
+}
+
+.panel-container{
+    padding: 40px;
+    background: rgba(46, 44, 44, 0.301);
+    border-radius: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+
+.contractor-container{
+    background-image: url('/constractors.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 500px;
+    background-color: red;
+    background-size: cover;
+    border-radius: 50px;
+}
+
+
+.contractor-content{
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    text-shadow: 1px 1px black;
+    color: white;
+    text-align: center;
+    font-size: 20px;
+}
+
+.arrow{
+    width: 80px;
+    height: 80px;
+    background-color:black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100px;
+    border-style: groove;
+    border-style: 2px solid silver;
+    margin-top: auto;
+    border: black;
+}
+
+.arrow:hover{
+    background: blue;
+    border-style: none;
+}
+
+.arrow-2{
+    width: 35px;
+    height: 35px;
+    background-color:black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100px;
+    border-style: 2px solid silver;
+    margin-top: auto;
+}
+
+.arrow-2:hover{
+    background: blue;
+    border-style: groove;
+}
+
+.mehr-btn{
+    display: flex;
+    justify-content: center;
+    width: 110px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    background-color: white;
+    align-items: center;
+    gap: 10px;
+    border-radius: 30px;
+    text-align: center;
+    align-content: center;
+}
+
+.mehr-btn:hover{
+    background: blue;
+}
+
+.optimal-con{
+    padding: 40px;
+    background-color: rgba(46, 44, 44, 0.301);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    gap: 25px;
+    border-radius: 50px;
+}
+
+.maintainance-container-2{
+    display: flex;
+    padding-top: 20px;
+    justify-content: space-evenly;
+}
+
+.maintenance-content{
+    display: flex;
+    gap:20px;
+    background:rgba(46, 44, 44, 0.301);
+    padding: 30px;
+    border-radius: 50px;
+    color: white;
+    text-shadow: 1px 1px black;
+}
+
+.customers-sec{
+    background:rgba(0, 0, 0, 0.836);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 50px;
+    flex-direction: column;
+    gap: 50px;
+    padding-bottom: 100px;
+}
+
+.kunden-enviro{
+    display: flex;
+    align-items: center;
+    color: white;
+    font-family: 'sans-serif';
+    gap: 20px;
+}
+
+.zeu{
+    width: 120px;
+    height: 40px;
+    color: white;
+    font-family: 'sans-serif';
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 40px;
+    border-style: groove;
+}
+
+.kunden-compound{
+    display: flex;
+    justify-content: space-between;
+    width: 70%;
+    margin-top: 50px;
+}
+
+.parent-card{
+    display: flex;
+    width: 100%;
+}
+
+.customers-cards-con{
+    display: flex;
+    gap: 5px;
+    scrollbar-width:none;
+    overflow-x: scroll;
+}
+
+.customers-card{
+    background: rgba(31, 30, 30, 0.74);
+    padding: 20px;
+    border-radius: 30px;
+}
+
+.inner-card{
+    width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    font-family: 'sans-serif';
+}
+
+.rank{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.star-num{
+    color: white;
+}
+
+.client-profile{
+    display: flex;
+    align-items: center;
+}
+
+.profile-text{
+    display: flex;
+    width: 210px;
+    flex-direction: column;
+    gap: 5px;
+    font-weight: 'sans-serif';
+    color: white;
+}
+
+.profile-text>p{
+    font-size: 22px;
+}
+
+.client-parent{
+    display: flex;
+    justify-content: space-between;
+}
+
+.last-content{
+    display: flex;
+    justify-content: center;
+    background: #0c0b0e;
+    padding-top: 70px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.last-header{
+    width: 400px;
+    color: white;
+    font-size: 25px;
+    font-family: 'Roboto';
+    padding-bottom: 50px;
+}
+
+.media{
+    background:rgba(247, 244, 244, 0.048);
+    padding: 8px;
+    display: flex;
+    border-radius: 100px;
+    border-style: 2px solid rgba(192, 192, 192, 0.493);
+    border-style: groove;
+    color: white;
+}
+
+.social-medias{
+    display: flex;
+    gap: 5px;
+    padding-bottom: 30px;
+}
+
+.media:hover{
+    background: white;
+    color: #0c0b0e;
+}
+
+.konta-btn{
+    cursor: pointer;
+    padding: 15px 20px;
+}
+
+.konta-btn:hover{
+    background: blue;
+    color: white;
+}
+
+.solace{
+    background: #0c0b0e;
+    font-size: 180px;
+    letter-spacing: 80px;
+    font-family: 'Roboto';
+    color: rgba(192, 192, 192, 0.11);
+    padding-bottom: 50px;
+}
+
+.the-end{
+    background: #0c0b0e;
+    margin-top: -50px;
+    width: 80%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding-bottom: 30px;
+}
+
+.company-name{
+    display: flex;
+    align-items: center;
+    font-family: 'sans-serif';
+    color: white;
+    gap: 5px;
+}
+
+.insync{
+    display: flex;
+    align-items: center;
+    color: white;
+    font-family: 'sans-serif';
+    gap: 5px;
+}
+
+.made-by{
+    display: flex;
+    padding: 7px;
+    border-style: 2px solid silver;
+    border-style: groove;
+    font-family: 'sans-serif';
+    border-radius: 5px;
+    gap: 5px;
+    color: white;
+}
+
+.impresum{
+    display: flex;
+    gap: 10px;
+    color: white;
+}
+
+.impresum>a{
+    text-decoration: none;
+    color: white;
+    font-family: 'sans-serif';
+    font-size: 30px;
+}
+
+/* ===== MOBILE RESPONSIVE STYLES ===== */
+
+/* Tablets and below (768px) */
+@media (max-width: 768px) {
+    .nav-bar{
+        height: auto;
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 10px;
+    }
+
+    .solace-page-container{
+        width: 100%;
+        margin-left: 0;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .page-container{
+        width: 100%;
+        justify-content: center;
+    }
+
+    .get-country-container{
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .img-solace-2 svg{
+        width: 300px;
+        height: auto;
+    }
+
+    .optimize{
+        width: 90%;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .optima-text{
+        width: 100%;
+    }
+
+    .percentage-text{
+        width: 100%;
+    }
+
+    .workers-container{
+        width: 90%;
+        flex-direction: column;
+    }
+
+    .loyal-customer{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .our-customer{
+        margin-right: 0;
+        text-align: center;
+    }
+
+    .loyal-num{
+        margin-left: 0;
+    }
+
+    .clean-panel, .repair-panel{
+        width: 100%;
+        min-height: 200px;
+    }
+
+    .inner-about-container{
+        width: 95%;
+        flex-direction: column;
+        padding-top: 20px;
+    }
+
+    .about-text{
+        width: 100%;
+    }
+
+    .about-cards-con{
+        width: 100%;
+        max-height: none;
+    }
+
+    .service-head{
+        width: 90%;
+    }
+
+    .maintainance-container{
+        flex-direction: column;
+        width: 90%;
+        margin: auto;
+    }
+
+    .contractor-container{
+        width: 100%;
+    }
+
+    .maintainance-container-2{
+        flex-direction: column;
+        gap: 20px;
+        width: 90%;
+        margin: auto;
+    }
+
+    .maintenance-content{
+        flex-direction: column;
+    }
+
+    .kunden-compound{
+        width: 90%;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .inner-card{
+        width: 100%;
+    }
+
+    .last-header{
+        width: 90%;
+    }
+
+    .solace{
+        font-size: 60px;
+        letter-spacing: 20px;
+    }
+
+    .the-end{
+        width: 90%;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .impresum{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .impresum>a{
+        font-size: 20px;
+    }
+}
+
+/* Mobile phones (480px) */
+@media (max-width: 480px) {
+    .nav-bar{
+        width: 98%;
+    }
+
+    .get-started-container{
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .get-started-container h3{
+        font-size: 14px;
+    }
+
+    .img-solace-2 svg{
+        width: 250px;
+    }
+
+    .circle-percent{
+        width: 150px;
+        height: 150px;
+    }
+
+    .circle-percent::before{
+        width: 120px;
+        height: 120px;
+    }
+
+    .inner-cicrle h1{
+        font-size: 2rem;
+    }
+
+    .optima-text h2{
+        font-size: 20px;
+    }
+
+    .percentage-text h2{
+        font-size: 18px;
+    }
+
+    .workers-container{
+        width: 95%;
+    }
+
+    .clean-text, .repair-text{
+        font-size: 18px;
+        margin-left: 20px;
+    }
+
+    .about-text h1{
+        font-size: 28px;
+    }
+
+    .about-text p{
+        font-size: 18px;
+    }
+
+    .the-cards{
+        width: 95%;
+        padding: 20px;
+    }
+
+    .brightness{
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .the-card-para{
+        width: 100%;
+        font-size: 18px;
+    }
+
+    .service-head{
+        width: 95%;
+    }
+
+    .service-head h1{
+        font-size: 24px;
+    }
+
+    .card-content{
+        width: 100%;
+    }
+
+    .panel-container{
+        padding: 20px;
+    }
+
+    .contractor-content{
+        width: 90%;
+        font-size: 18px;
+    }
+
+    .arrow{
+        width: 60px;
+        height: 60px;
+    }
+
+    .optimal-con{
+        padding: 20px;
+    }
+
+    .kunden-enviro h1{
+        font-size: 24px;
+    }
+
+    .customers-card{
+        padding: 15px;
+    }
+
+    .profile-text{
+        width: 150px;
+    }
+
+    .profile-text h2{
+        font-size: 16px;
+    }
+
+    .profile-text p{
+        font-size: 14px;
+    }
+
+    .last-header{
+        font-size: 20px;
+    }
+
+    .konta-btn{
+        width: 90%;
+        justify-content: center;
+    }
+
+    .solace{
+        font-size: 40px;
+        letter-spacing: 10px;
+    }
+
+    .company-name h3, .insync h3{
+        font-size: 14px;
+    }
+}
+
+/* Extra small devices (320px) */
+@media (max-width: 360px) {
+    .nav-bar{
+        gap: 15px;
+        padding: 15px 5px;
+    }
+
+    .page-container{
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .get-started-container{
+        padding: 10px;
+    }
+
+    .img-solace-2 svg{
+        width: 200px;
+    }
+
+    .optima-text h2{
+        font-size: 18px;
+    }
+
+    .service-head h1{
+        font-size: 20px;
+    }
+
+    .solace{
+        font-size: 30px;
+        letter-spacing: 5px;
+    }
+}

@@ -1,0 +1,47 @@
+ <div class="get-country-container">
+            <div class="lang-dropdown">
+              <div>
+                <div class="selected">
+                  <img
+                    src="/france-logo.png"
+                    alt="france-logo"
+                    style="width: 30px; border-radius: 100px"
+                  />
+                  <h4>FR</h4>
+                  <!-- <span class="country-dropDown" onclick="toggleCountry()"
+                    >▾</span -->
+                   
+                  >
+                </div>
+
+                <ul class="lang-menu" id="langMenu" style="list-style: none">
+                  <li>
+                    <img
+                      src="/germany-logo.png"
+                      alt="germany-log"
+                      style="width: 30px; border-radius: 100px"
+                    />
+                    <h4>DE</h4>
+                  </li>
+                  <li>
+                    <img
+                      src="/uk-logo.png"
+                      alt="united-kingdom-log"
+                      style="width: 30px; border-radius: 100px"
+                    />
+                    <h4>DE</h4>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <a href="/get-started,html" style="text-decoration: none"
+                ><div class="get-started-container">
+                  <h3>ERSTE SCHRITTE</h3>
+                  <i
+                    class="fa-solid fa-bolt-lightning"
+                    style="font-size: 20px"
+                  ></i></div
+              ></a>
+            </div>
+          </div>

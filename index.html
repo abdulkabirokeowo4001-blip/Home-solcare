@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home page</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      *{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+/* 
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+    width: 100%;
+} */
+
+.video-container {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+            background-color:green;
+
+}
+
+/* Video Background */
+/* #video-background {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            right:50%;
+            width: 100vw;
+            height: 100dvh;
+            object-fit: contain;
+            background-size: cover;
+            transform: translateX(-50%) translateY(-50%);
+            z-index: -1;
+            pointer-events: none;
+        }  */
+        
+        .video-background  {
+            position: relative; 
+             top: 50%;
+            left: 50%; 
+            object-fit: cover;
+            width: 100vw;
+            height: 100vh;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+          /* @media (min-aspect-ratio: 16/9) {
+            .video-background iframe {
+                height: 56.25vw;
+            }
+        }
+
+        @media (max-aspect-ratio: 16/9) {
+            .video-background iframe {
+                width: 177.78vh;
+            }
+        } */
+/* 
+         .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 0;
+        }  */
+
+.nav-bar{
+    width: 95%;
+    height: 90px;
+    background-color: rgba(197, 191, 191, 0.8);
+    display: flex;
+    align-items: center;
+    margin: auto;
+    gap: 50px;
+    border-radius: 20px;
+    z-index: 1000;
+    position: relative;
+
+}
+
+.solace-page-container{
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    width: 50%;
+    justify-content: space-between;
+    margin-left: 90px;
+    /* z-index: 1000;
+    position: relative; */
+}
+
+.page-container{
+    width: 250px;
+    display: flex;
+    gap: 20px;
+}
+
+.page-container > a{
+    color: white;
+    font-family: 'Roboto';
+    font-weight: 500;
+}
+
+.get-country-container{
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    margin-left: 30px;
+}
+
+.selected{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left:15px;
+    cursor: pointer;
+}
+
+li{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lang-menu{
+    display: flex;
+    flex-direction: column;
+    gap:15px;
+    margin-top: 15px;
+    display: none;
+    background-color: rgba(192, 192, 192, 0.51);
+    width: 100%;
+    padding: 15px;
+    padding-left: 20px;
+    padding-right: 25px;
+    border-radius: 5px;
+}
+
+.lang-dropdown{
+    width: 140px;
+    background:rgb(161, 158, 158);
+    display: flex;
+    border-radius: 10px;
+    padding: 10px;
+    font-family: roboto;
+    height: 50px;
+    z-index: 9999;
+}
+
+.lang-item{
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-top: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    cursor: pointer;
+}
+
+.lang-item > h4{
+    font-size: 18px;
+}
+
+.get-started-container{
+    background-color: blue;
+    display: flex;
+    justify-content:space-between;
+    color: white;
+    font-family: roboto;
+    gap: 30px;
+    align-items: center;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.get-started-container:hover{
+    background: #0c0b0e;
+}
+
+.img-solace-2{
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.optimize{
+    width: 80%;
+    display: flex;
+    justify-content: space-between;
+    margin: auto;
+    position: relative;
+}
+
+.optima-text{
+    width: 20%;
+    color: white;
+    font-family: 'sans serif';
+}
+
+.percentage-container{
+    display: flex;
+    flex-direction: column;
+}
+
+.circle-percent {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: conic-gradient(#4CAF50 0% 76%, #e0e0e0 76% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fillProgress 2s ease-out;
+}
+
+@keyframes fillProgress {
+    from {
+        background: conic-gradient(#4CAF50 0% 0%, #e0e0e0 0% 100%);
+    }
+    to {
+        background: conic-gradient(#4CAF50 0% 76%, #e0e0e0 76% 100%);
+    }
+}
+
+.circle-percent::before {
+    content: '';
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: white;
+}
+
+.inner-cicrle {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inner-cicrle > h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.percentage-text{
+    width:330px;
+    color: white;
+    font-family: 'sans serif';
+}
+
+.workers-container {
+    width: 80%;
+    display: flex;
+    gap: 10px;
+    margin: auto;
+    margin-top: 70px;
+    animation: fadeInUp 1s ease forwards;
+    animation-fill-mode: both;
+    position: relative;
+    z-index: 1000;
+    
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.loyal-customer {
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeInUp 1s ease 0.2s both;
+    position: relative;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.loyal-customer::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.loyal-customer:hover::before {
+    opacity: 1;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loyal-customer:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.our-customer {
+    display: flex;
+    width: 150px;
+    flex-direction: column;
+    margin-right: -20px;
+    gap: 10px;
+    margin-top: auto;
+    color: white;
+    position: relative;
+    z-index: 1;
+}
+
+.our-customer h3 {
+    transition: transform 0.3s ease;
+}
+
+.loyal-customer:hover .our-customer h3 {
+    transform: scale(1.05);
+}
+
+.our-customer h4 {
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.our-customer h4:hover {
+    transform: translateX(5px);
+    text-shadow: 0 0 10px yellow;
+}
+
+.loyal-customer img {
+    margin-bottom: -20px;
+    margin-left: -40px;
+    transition: transform 0.5s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.loyal-customer:hover img {
+    transform: scale(1.1) rotate(3deg);
+}
+
+.loyal-num {
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: -70px;
+    position: relative;
+    z-index: 1;
+}
+
+.loyal-num i {
+    background-color: yellow;
+    border-radius: 100px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 255, 0, 0.7);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px 10px rgba(255, 255, 0, 0);
+    }
+}
+
+.loyal-num h2 {
+    color: white;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.clean-panel {
+    background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSB5mtjRhTD-Sqf4j_x__GItM6TWnfbqeoZ8Q&s");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    width: 320px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 1s ease 0.4s both;
+}
+
+.clean-panel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
+    transition: opacity 0.3s;
+}
+
+.clean-panel:hover::after {
+    opacity: 0.5;
+}
+
+.clean-panel:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    background-size: 110%;
+}
+
+.clean-text {
+    font-size: 20px;
+    font-family: sans-serif;
+    color: white;
+    margin-top: 50px;
+    margin-left: 30px;
+    text-shadow: 2px 2px 4px black;
+    position: relative;
+    z-index: 1;
+    animation: slideIn 0.6s ease 0.8s both;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.clean-text h1 {
+    transition: transform 0.3s ease;
+}
+
+.clean-panel:hover .clean-text h1 {
+    transform: scale(1.05);
+}
+
+.repair-panel {
+    background-image: url('https://media.istockphoto.com/id/2232692529/photo/female-solar-technician-inspects-rooftop-panel-system.jpg?s=612x612&w=0&k=20&c=UIZlWyItdE-8sxtKaoWl2Z9QZ8YAjw9s5XwlHJnLsXc=');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 1s ease 0.6s both;
+}
+
+.repair-panel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
+    transition: opacity 0.3s;
+}
+
+.repair-panel:hover::after {
+    opacity: 0.5;
+}
+
+.repair-panel:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    background-size: 110%;
+}
+
+.repair-text {
+    font-size: 20px;
+    font-family: sans-serif;
+    color: white;
+    margin-top: 50px;
+    margin-left: 30px;
+    text-shadow: 2px 2px 4px black;
+    position: relative;
+    z-index: 1;
+    animation: slideIn 0.6s ease 1s both;
+}
+
+.repair-text h1 {
+    transition: transform 0.3s ease;
+}
+
+.repair-panel:hover .repair-text h1 {
+    transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .workers-container {
+        flex-direction: column;
+        width: 90%;
+    }
+    
+    .clean-panel, .repair-panel {
+        width: 100%;
+    }
+}
+/* here */
+.about-solace{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to top, blue, lightblue);
+    padding-top:50px;
+    padding-bottom: 50px;
+}
+
+.inner-about-container{
+    width: 85%;
+    padding-top:50px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 1000;
+}
+
+.about-text{
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: white;
+    font-family: 'sans-serif';
+}
+
+.about-cards-con{
+    display: flex;
+    width: 50%;
+    flex-direction: row;
+    gap: 10px;
+    flex-direction: column;
+     max-height: 100vh;
+    overflow-y: auto;
+     scrollbar-width: none; 
+}
+
+.the-cards{
+    width: 90%;
+    background: rgba(128, 128, 128, 0.397);
+    padding: 30px;
+    border-radius: 20px;
+    color:white;
+}
+
+.brightness{
+    display: flex;
+    align-items: center;
+    padding-top: 40px;
+    gap: 15px;
+    width:80%;
+}
+
+.the-card-para{
+    width: 90%;
+    font-size:20px;
+    font-family: 'sans-serif';
+    padding-top:30px;
+}
+
+.the-card-para>p{
+    font-size: 30px;
+}
+
+.gallery-section{
+    display: flex;
+    background: #0c0b0e;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding-bottom: 70px;
+    z-index: 1000;
+}
+
+.service-wrap{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    margin-top: 50px;
+    gap: 30px;
+    align-items: center;
+    padding-bottom: 50px;
+}
+
+.our-service{
+    width: 200px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color:white;
+    font-family: 'sans-serif';
+    border-radius: 30px;
+    border-style: groove;
+    margin-top: 50px;
+}
+
+.service-head{
+    width: 450px;
+    color: white;
+    font-family: 'sans-serif';
+}
+
+.maintainance-container{
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.card-content{
+    width: 270px;
+    color: white;
+    font-family: 'sans-serif';
+    align-items: center;
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 10px;
+    
+}
+
+p{
+    font-family: 'sans-serif';
+    font-size: 20px;
+    color: rgba(245, 245, 245, 0.363);
+}
+
+.panel-container{
+    padding: 40px;
+    background: rgba(46, 44, 44, 0.301);
+    border-radius: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: slideInLeft 0.8s ease 0.2s both;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.panel-container:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    background: rgba(46, 44, 44, 0.5);
+}
+
+.panel-container img {
+    border-radius: 50px;
+    transition: transform 0.6s ease;
+}
+
+.panel-container:hover img {
+    transform: scale(1.1) rotate(2deg);
+}
+
+.card-content {
+    transition: transform 0.3s ease;
+}
+
+.panel-container:hover .card-content {
+    transform: translateY(-5px);
+}
+
+.contractor-container{
+    background-image: url('https://static.wixstatic.com/media/9f6abc_0ac1709b7a9546b3908cad26e57501f0~mv2.jpg/v1/fill/w_449,h_452,fp_0.50_0.50,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/GettyImages-1823979425_b.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 550px;
+    background-size: cover;
+    border-radius: 50px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: slideInUp 0.8s ease 0.4s both;
+    overflow: hidden;
+    position: relative;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.contractor-content{
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    text-shadow: 1px 1px black;
+    color: rgba(255, 255, 255, 0.644);
+    text-align: center;
+    font-size: 18px;
+    flex-wrap: wrap;
+    transition: transform 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.contractor-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.7) 100%);
+    transition: opacity 0.3s;
+}
+
+.contractor-container:hover::after {
+    opacity: 0.5;
+}
+
+.contractor-container:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    background-size: 110%;
+}
+
+.arrow{
+    width: 80px;
+    height: 80px;
+    background-color:black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100px;
+    border-style: groove;
+    border-style: 2px solid silver;
+    margin-top: auto;
+    border: black;
+    transition: all 0.4s ease;
+    animation: slideInRight 0.8s ease 0.6s both, pulseArrow 2s ease-in-out 1.5s infinite;
+    cursor: pointer;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulseArrow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 15px rgba(255, 255, 255, 0);
+    }
+}
+
+.arrow:hover{
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 2px solid #667eea;
+    transform: scale(1.2) rotate(360deg);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+}
+
+.arrow i {
+    transition: transform 0.3s ease;
+}
+
+.arrow:hover i {
+    transform: rotate(270deg) scale(1.2);
+}
+
+.arrow-2{
+    width: 35px;
+    height: 35px;
+    background-color:black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100px;
+    border-style: 2px solid silver;
+    margin-top: auto;
+    transition: all 0.3s ease;
+}
+
+.arrow-2:hover{
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 2px solid #667eea;
+    transform: scale(1.15) rotate(360deg);
+}
+
+.mehr-btn{
+    display: flex;
+    justify-content: center;
+    width: 110px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    background-color: white;
+    align-items: center;
+    gap: 10px;
+    border-radius: 30px;
+    text-align: center;
+    align-content: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.mehr-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+}
+
+.mehr-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.mehr-btn p, .mehr-btn .arrow-2 {
+    position: relative;
+    z-index: 1;
+}
+
+.mehr-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.mehr-btn:hover p {
+    color: white;
+}
+
+.optimal-con{
+    padding: 40px;
+    background-color: rgba(46, 44, 44, 0.301);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    gap: 25px;
+    border-radius: 50px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: slideInRight 0.8s ease 0.8s both;
+    position: relative;
+    overflow: hidden;
+}
+
+.optimal-con::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.optimal-con:hover::before {
+    width: 500px;
+    height: 500px;
+}
+
+.optimal-con:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    background-color: rgba(46, 44, 44, 0.5);
+}
+
+.maintainance-container-2 {
+    display: flex;
+    padding-top: 20px;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.maintenance-content {
+    display: flex;
+    gap: 20px;
+    background: rgba(46, 44, 44, 0.5);
+    backdrop-filter: blur(10px);
+    border-radius: 50px;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    flex: 1;
+    min-width: 300px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: slideUp 0.8s ease-out both;
+}
+
+.maintenance-content:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.maintenance-content:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.maintenance-content::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+    );
+    transform: rotate(45deg);
+    transition: all 0.6s ease;
+}
+
+.maintenance-content:hover::before {
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+    100% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.maintenance-content:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    background: rgba(46, 44, 44, 0.7);
+}
+
+.maintenance-content img {
+    border-radius: 50px;
+    transition: all 0.5s ease;
+    object-fit: cover;
+    width: 259px;
+    height: 362px;
+}
+
+.maintenance-content:hover img {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    
+}
+
+.title-wrapper {
+    width: 200px;
+    animation: fadeIn 0.6s ease-out both;
+    animation-delay: 0.5s;
+}
+
+.maintenance-content:nth-child(2) .title-wrapper {
+    animation-delay: 0.7s;
+}
+
+.maintenance-content:hover h1 {
+    transform: scale(1.05);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.description-wrapper {
+    width: 230px;
+    animation: fadeIn 0.6s ease-out both;
+    animation-delay: 0.7s;
+}
+
+.maintenance-content:nth-child(2) .description-wrapper {
+    animation-delay: 0.9s;
+    width: 270px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* Testimonial Section with Auto-Scroll */
+.customers-sec{
+    background:rgba(0, 0, 0, 0.836);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 50px;
+    flex-direction: column;
+    gap: 50px;
+    padding-bottom: 100px;
+    z-index: 1000;
+}
+
+.kunden-enviro{
+    display: flex;
+    align-items: center;
+    color: white;
+    font-family: 'sans-serif';
+    gap: 20px;
+}
+
+.zeu{
+    width: 120px;
+    height: 40px;
+    color: white;
+    font-family: 'sans-serif';
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 40px;
+    border-style: groove;
+}
+
+.kunden-compound{
+    display: flex;
+    justify-content: space-between;
+    width: 70%;
+    margin-top: 50px;
+    z-index: 1000;
+}
+
+.parent-card{
+    display: flex;
+    width: 100%;
+    z-index: 1000;
+    position: relative;
+    overflow: hidden;
+    max-width: 100vw;
+}
+
+/* Auto-scrolling testimonial cards - HORIZONTAL */
+.customers-cards-con{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    scrollbar-width: none;
+    overflow: visible;
+    z-index: 1000;
+    animation: autoScrollHorizontal 50s linear infinite;
+    width: max-content;
+    flex-wrap: nowrap;
+    padding-right: 20px;
+}
+
+/* Pause animation on hover */
+.customers-cards-con:hover {
+    animation-play-state: paused;
+}
+
+/* Hide scrollbar for different browsers */
+.customers-cards-con::-webkit-scrollbar {
+    display: none;
+}
+
+/* Continuous horizontal auto-scroll animation */
+@keyframes autoScrollHorizontal {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.customers-card{
+    background: rgba(31, 30, 30, 0.74);
+    padding: 20px;
+    border-radius: 30px;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.customers-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    background: rgba(31, 30, 30, 0.9);
+}
+
+.inner-card{
+    width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    font-family: 'sans-serif';
+}
+
+.rank{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.star-num{
+    color: white;
+}
+
+.client-profile{
+    display: flex;
+    align-items: center;
+}
+
+.profile-text{
+    display: flex;
+    width: 210px;
+    flex-direction: column;
+    gap: 5px;
+    font-weight: 'sans-serif';
+    color: white;
+}
+
+.profile-text>p{
+    font-size: 22px;
+}
+
+.client-parent{
+    display: flex;
+    justify-content: space-between;
+}
+/* start */
+.last-content{
+    display: flex;
+    justify-content: center;
+    background: #0c0b0e;
+    padding-top: 70px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 1000;
+}
+
+.last-header{
+    width: 400px;
+    color: white;
+    font-size: 25px;
+    font-family: 'Roboto';
+    padding-bottom: 50px;
+    z-index: 1000;
+}
+
+.media{
+    background:rgba(247, 244, 244, 0.048);
+    padding: 8px;
+    display: flex;
+    border-radius: 100px;
+    border-style: 2px solid rgba(192, 192, 192, 0.493);
+    border-style: groove;
+    color: white;
+    z-index: 1000;
+}
+
+.social-medias{
+    display: flex;
+    gap: 5px;
+    padding-bottom: 30px;
+    z-index: 1000;
+
+}
+
+.media:hover{
+    background: white;
+    color: #0c0b0e;
+}
+
+.konta-btn{
+    cursor: pointer;
+    padding: 15px 20px;
+    z-index: 1000;
+}
+
+.konta-btn:hover{
+    background: blue;
+    color: white;
+}
+
+.solace{
+     background: #0c0b0e;
+    /* font-size: 150px; */
+    font-family: 'Roboto';
+    padding-bottom: 50px;
+}
+.solace-text{
+    letter-spacing: 60px;
+    color: #333;
+font-size: 300px;
+
+}
+
+.the-end{
+    background: #0c0b0e;
+    margin-top: -50px;
+    /* width: 80%; */
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding-bottom: 80px;
+}
+
+.company-name{
+    display: flex;
+    align-items: center;
+    font-family: 'sans-serif';
+    color: white;
+    gap: 5px;
+    z-index: 1000;
+}
+
+
+
+.made-by{
+    display: flex;
+    padding: 7px;
+    border-style: 2px solid silver;
+    border-style: groove;
+    font-family: 'sans-serif';
+    border-radius: 5px;
+    gap: 5px;
+    color: white;
+}
+
+.impresum{
+    display: flex;
+    gap: 10px;
+    color: white;
+    z-index: 1000;
+}
+
+.impresum>a{
+    text-decoration: none;
+    color: white;
+    font-family: 'sans-serif';
+    font-size: 30px;
+}
+
+/* ===== MOBILE RESPONSIVE STYLES ===== */
+
+/* Tablets and below (768px) */
+@media (max-width: 768px) {
+    .nav-bar{
+        height: auto;
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 10px;
+    }
+
+    .solace-page-container{
+        width: 100%;
+        margin-left: 0;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .page-container{
+        width: 100%;
+        justify-content: center;
+    }
+
+    .get-country-container{
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .img-solace-2 svg{
+        width: 300px;
+        height: auto;
+    }
+
+    .optimize{
+        width: 90%;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .optima-text{
+        width: 100%;
+    }
+
+    .percentage-text{
+        width: 100%;
+    }
+
+    .workers-container{
+        width: 90%;
+        flex-direction: column;
+    }
+
+    .loyal-customer{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .our-customer{
+        margin-right: 0;
+        text-align: center;
+    }
+
+    .loyal-num{
+        margin-left: 0;
+    }
+
+    .clean-panel, .repair-panel{
+        width: 100%;
+        min-height: 200px;
+    }
+
+    .inner-about-container{
+        width: 95%;
+        flex-direction: column;
+        padding-top: 20px;
+    }
+
+    .about-text{
+        width: 100%;
+    }
+
+    .about-cards-con{
+        width: 100%;
+        max-height: none;
+    }
+
+    .service-head{
+        width: 90%;
+    }
+
+    .maintainance-container{
+        flex-direction: column;
+        width: 90%;
+        margin: auto;
+    }
+
+    .contractor-container{
+        width: 100%;
+    }
+
+    .maintainance-container-2{
+        flex-direction: column;
+        gap: 20px;
+        width: 90%;
+        margin: auto;
+    }
+
+    .maintenance-content{
+        flex-direction: column;
+    }
+
+    .kunden-compound{
+        width: 90%;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .inner-card{
+        width: 100%;
+    }
+
+    .last-header{
+        width: 90%;
+    }
+
+    .solace{
+        font-size: 60px;
+        letter-spacing: 20px;
+    }
+
+    .the-end{
+        width: 90%;
+        flex-direction: column;
+        gap: 20px;
+        z-index: 1000;
+    }
+
+    .impresum{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .impresum>a{
+        font-size: 20px;
+    }
+}
+
+/* Mobile phones (480px) */
+@media (max-width: 480px) {
+    .nav-bar{
+        width: 98%;
+    }
+
+    .get-started-container{
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .get-started-container h3{
+        font-size: 14px;
+    }
+
+    .img-solace-2 svg{
+        width: 250px;
+    }
+
+    .circle-percent{
+        width: 150px;
+        height: 150px;
+    }
+
+    .circle-percent::before{
+        width: 120px;
+        height: 120px;
+    }
+
+    .inner-cicrle h1{
+        font-size: 2rem;
+    }
+
+    .optima-text h2{
+        font-size: 20px;
+    }
+
+    .percentage-text h2{
+        font-size: 18px;
+    }
+
+    .workers-container{
+        width: 95%;
+    }
+
+    .clean-text, .repair-text{
+        font-size: 18px;
+        margin-left: 20px;
+    }
+
+    .about-text h1{
+        font-size: 28px;
+    }
+
+    .about-text p{
+        font-size: 18px;
+    }
+
+    .the-cards{
+        width: 95%;
+        padding: 20px;
+    }
+
+    .brightness{
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .the-card-para{
+        width: 100%;
+        font-size: 18px;
+    }
+
+    .service-head{
+        width: 95%;
+    }
+
+    .service-head h1{
+        font-size: 24px;
+    }
+
+    .card-content{
+        width: 100%;
+    }
+
+    .panel-container{
+        padding: 20px;
+    }
+
+    .contractor-content{
+        width: 90%;
+        font-size: 18px;
+    }
+
+    .arrow{
+        width: 60px;
+        height: 60px;
+    }
+
+    .optimal-con{
+        padding: 20px;
+    }
+
+    .kunden-enviro h1{
+        font-size: 24px;
+    }
+
+    .customers-card{
+        padding: 15px;
+    }
+
+    .profile-text{
+        width: 150px;
+    }
+
+    .profile-text h2{
+        font-size: 16px;
+    }
+
+    .profile-text p{
+        font-size: 14px;
+    }
+
+    .last-header{
+        font-size: 20px;
+    }
+
+    .konta-btn{
+        width: 90%;
+        justify-content: center;
+    }
+
+    .solace{
+        font-size: 40px;
+        letter-spacing: 10px;
+    }
+
+    .company-name h3, .insync h3{
+        font-size: 14px;
+    }
+}
+
+
+
+    </style>
+    
+</head>
+<body >
+  <div style="overflow-x: hidden;
+    max-width: 100%;
+    width: 100%;">
+    
+        <!-- Video Background -->
+          <section class="video-container " style="position:relative;width:100%;background:#000;padding-bottom: 100px;">
+            <video autoplay muted loop playsinline preload="metadata" poster="https://res.cloudinary.com/dgmhdasdw/video/upload/w_1920,h_1080,c_fill/Solar_panels_v4_biiove.jpg" 
+            style="position:absolute;top:50%;left:50%;min-width:100%;min-height:100%;width:auto;height:auto;transform:translate(-50%,-50%);object-fit:cover;pointer-events:none;">
+            <source src="https://res.cloudinary.com/dgmhdasdw/video/upload/q_auto,f_auto,w_1920,h_1080,c_fill/Solar_panels_v4_biiove.mp4" type="video/mp4">
+            <source src="https://res.cloudinary.com/dgmhdasdw/video/upload/q_auto,f_auto,w_1920,h_1080,c_fill/Solar_panels_v4_biiove.webm" type="video/webm">Your browser does not support the video tag.
+        </video>
+
+        <!-- <iframe id="video-background"
+              src="https://player.cloudinary.com/embed/?cloud_name=dgmhdasdw&public_id=Solar_panels_v4_biiove&profile=cld-default&autoplay=true&loop=true&muted=true&controls=false"
+                frameborder="0"
+
+                allow="autoplay; encrypted-media"
+                allowfullscreen>
+        </iframe> -->
+        <!-- <video autoplay loop muted>
+            <source src="https://player.cloudinary.com/embed/?cloud_name=dgmhdasdw&public_id=Solar_panels_v4_biiove&profile=cld-default&autoplay=true&loop=true&muted=true&controls=false">
+            
+            
+        </video> -->
+        <!-- <div class="video-overlay"></div> -->
+  
+             <header class="nav-bar">
+          <div class="solace-page-container">
+            <div class="img-solace">
+              <svg
+                preserveAspectRatio="xMidYMid meet"
+                data-bbox="600.128 425.371 5499.682 1399.749"
+                viewBox="600.128 425.371 5499.682 1399.749"
+                height="70"
+                width="150"
+                xmlns="http://www.w3.org/2000/svg"
+                data-type="color"
+                role="presentation"
+                aria-hidden="true"
+                aria-label=""
+                wixshapeid="9f6abc_c02543a9276c4254b762fe49e1f75fe5.svg"
+              >
+                <g>
+                  <path
+                    fill-rule="evenodd"
+                    fill="#fcfcfc"
+                    d="M1252 426.038c-136.169 10.205-262.527 56.954-369.577 136.735-156.816 116.87-256.696 290.446-278.349 483.727-3.535 31.556-4.364 51.416-3.77 90.344.762 49.939 3.74 79.038 12.81 125.156 19.821 100.779 63.264 198.349 125.34 281.5 116.376 155.887 291.403 256.416 483.046 277.444 53.742 5.897 114.566 5.534 166-.991 157.449-19.973 303.432-92.545 413.502-205.563 118.488-121.662 187.05-276.277 198.097-446.734 2.353-36.318.327-95.585-4.57-133.656-15.056-117.052-61.392-231.43-132.302-326.577-93.026-124.822-223.07-214.638-371.244-256.403-41.296-11.64-80.254-18.878-127.483-23.683-17.518-1.783-93.269-2.665-111.5-1.299m1362.5 300.514c-50.923 6.856-96.91 32.66-131.073 73.549-42.294 50.619-55.391 120.953-34.337 184.399 14.779 44.535 45.302 83.2 85.102 107.803 4.019 2.485 44.883 27.52 90.808 55.634s87.058 53.914 91.406 57.332c18.166 14.283 30.038 33.623 34.822 56.726 2.896 13.99 2.116 37.742-1.659 50.505-11.05 37.354-39.613 65.149-77.292 75.213-8.749 2.337-11.617 2.614-27.277 2.634-15.806.021-18.446-.232-27.277-2.611-39.216-10.567-69.731-40.571-79.897-78.561-1.549-5.789-2.087-11.052-2.19-21.419-.075-7.559-.361-13.747-.636-13.75-1.357-.016-133.629 44.363-134.436 45.105-2.333 2.146 6.113 35.411 13.951 54.946 27.547 68.659 92.478 124.937 165.504 143.448 23.194 5.879 33.187 6.948 64.981 6.948 32.446 0 41.523-1.013 66.271-7.394 76.346-19.685 144.001-82.487 168.12-156.059 8.261-25.199 11.792-48.106 11.792-76.5.001-21.044-2.112-38.122-7.184-58.073-8.407-33.069-24.416-64.846-46.312-91.927-9.514-11.767-29.658-31.036-41.903-40.083-5.893-4.354-52.463-33.342-103.488-64.417-103.025-62.743-101.853-61.921-108.617-76.142-1.925-4.047-4.075-10.058-4.777-13.358-1.849-8.684-1.604-24.695.496-32.42 10.978-40.39 57.213-60.895 94.746-42.02 12.82 6.448 22.573 16.045 29.918 29.44 1.809 3.3 3.352 6.104 3.428 6.231.2.333 128.67-42.557 129.27-43.158.724-.724-3.28-10.459-9.321-22.66-29.85-60.282-88.966-101.281-158.413-109.866-11.533-1.425-42.302-1.14-54.526.505m1005.756 312.198.284 313.75 2.778 12.5c8.984 40.424 25.812 71.234 54.638 100.034 33.304 33.274 71.729 52.163 119.044 58.517 6.74.905 19.901 1.417 36.75 1.429l26.25.02v-133.841l-23.75-.378c-22.562-.359-24.15-.512-31.75-3.054-20.83-6.967-36.914-22.666-43.776-42.727l-2.224-6.5-.258-306.75-.258-306.75h-138.012zM824.247 976.213l.253 139.212 235 149.827c129.25 82.405 236.237 150.496 237.75 151.313l2.75 1.486-.008-139.275-.007-139.276-237.376-151.25C932.052 905.063 824.954 837 824.613 837s-.506 62.646-.366 139.213m476 0 .253 139.212 235 149.827c129.25 82.405 236.237 150.496 237.75 151.313l2.75 1.486-.009-139.275-.009-139.276-237.372-151.25C1408.056 905.063 1300.959 837 1300.616 837s-.509 62.646-.369 139.213M3226.5 926.058c-49.301 5.009-91.868 18.713-130 41.853-61.542 37.346-110.298 96.618-131.815 160.247-20.611 60.951-20.747 132.419-.364 192.342 14.723 43.286 36.11 76.908 71.644 112.635 20.394 20.503 32.655 30.699 53.032 44.1 39.063 25.691 83.327 41.109 133.003 46.33 21.872 2.298 64.698 1.532 84.5-1.511 69.971-10.756 125.849-40.188 177.179-93.323 45.813-47.424 71.965-101.978 79.956-166.793 1.994-16.17 2.284-54.634.525-69.438-8.349-70.24-35.893-127.18-85.644-177.046-49.991-50.107-106.875-78.312-177.516-88.02-13.637-1.874-60.99-2.749-74.5-1.376m956.5-.395c-26.858 2.633-44.066 5.687-63.588 11.288-48.254 13.845-90.677 38.815-128.28 75.506-20.123 19.634-34.692 37.264-47.83 57.878-7.86 12.333-20.874 38.571-25.804 52.025-23.347 63.713-23.343 141.757.012 205.28 5.87 15.967 18.771 41.104 28.82 56.157 12.599 18.872 24.192 32.831 41.804 50.334 54.79 54.45 115.274 83.068 190.108 89.949 19.24 1.769 61.575.679 79.258-2.041 35.948-5.529 63.161-14.182 93.991-29.887 15.579-7.935 35.944-20.917 48.009-30.604 10.949-8.791 29.305-25.566 33.689-30.788l3.98-4.739-56.781-37.617c-31.23-20.69-57.285-37.811-57.901-38.047-.616-.237-2.89.999-5.053 2.745-11.702 9.447-31.262 20.675-46.687 26.798-32.172 12.772-76.663 14.569-111.509 4.505-53.086-15.333-99.945-61.171-114.755-112.255-4.797-16.544-5.881-25.202-5.907-47.15-.02-17.38.321-22.224 2.245-31.828 4.424-22.087 11.871-40.086 24.335-58.823 9.852-14.809 31.991-36.986 47.138-47.218 18.284-12.351 38.517-21.02 58.602-25.107 51.177-10.415 102.843 1.005 143.015 31.612 3.873 2.95 7.445 5.364 7.938 5.364.735 0 113.532-74.18 115.151-75.729.275-.263-5.386-6.169-12.58-13.125-51.857-50.137-113.405-77.998-185.724-84.071-11.671-.98-47.218-1.243-55.696-.412m563-.046c-77.827 6.933-140.422 35.845-194.551 89.861-50.173 50.069-77.931 105.906-85.883 172.759-4.171 35.067-2.479 70.011 5.009 103.479 5.336 23.845 11.745 41.73 22.86 63.794 15.036 29.849 33.789 54.822 61.192 81.49 26.441 25.731 50.582 43.128 79.75 57.471 20.635 10.146 36.618 15.987 58.623 21.422 25.914 6.401 40.437 8.218 70.555 8.826 27.605.558 40.946-.263 61.945-3.808 37.498-6.331 77.517-21.302 109-40.775l8-4.948.267 24.906.267 24.906H5081l-.01-156.25c-.007-95.266-.4-160.934-1.009-168.25-6.011-72.219-34.412-133.019-86.437-185.044-49.439-49.439-107.556-78.238-177.544-87.978-11.038-1.536-59.258-2.818-70-1.861m590 .903c-48.13 5.973-89.855 27.369-124.922 64.057-32.506 34.011-49.141 71.294-53.059 118.923-.606 7.366-.993 89.906-1.003 213.75L5157 1525h139v-205.106c0-184.113.162-205.732 1.588-211.233 4.6-17.754 17.555-33.841 34.215-42.489 14.079-7.307 15.103-7.447 57.891-7.907l38.194-.411 1.518-4.677c5.816-17.92 39.594-126.452 39.594-127.22 0-1.54-120.149-1.032-133 .563m425.5-.406c-73.142 6.855-135.298 35.402-186.852 85.818-52.657 51.493-81.8 110.634-89.224 181.068-1.246 11.822-1.508 21.196-1.103 39.5.738 33.391 4.297 55.7 13.39 83.939 14.296 44.396 37.844 82.067 73.791 118.047 49.528 49.572 103.491 77.039 171.998 87.547 19.89 3.051 62.723 3.829 84.5 1.536 59.452-6.263 112.285-28.012 158-65.044 13.064-10.582 34.357-31.138 33.572-32.409-.287-.465-26.208-17.85-57.601-38.635l-57.079-37.791-2.696 2.144c-7.467 5.937-24.615 16.86-33.351 21.244-18.008 9.037-33.546 13.806-53.507 16.422-65.173 8.544-130.688-20.451-166.078-73.5-4.387-6.576-12.26-21.009-12.26-22.475 0-.289 102.535-.525 227.855-.525h227.856l1.652-7.75c3.814-17.881 4.837-28.178 5.344-53.75.717-36.204-2.21-60.241-11.094-91.109-14.063-48.857-45.063-97.833-85.113-134.468-52.147-47.7-110.673-73.456-181.5-79.874-13.285-1.204-47.353-1.167-60.5.065m-2522.732 132.925c-29.363 3.079-56.11 13.052-79.768 29.742-12.231 8.629-34.498 30.875-43.26 43.219-7.733 10.895-17.486 29.864-21.291 41.411-13.284 40.313-10.139 86.564 8.382 123.253 10.053 19.917 32.637 46.041 53.169 61.505 19.657 14.806 45.225 25.806 71 30.545 13.546 2.491 48.518 2.423 62.5-.122 36.785-6.694 67.177-23.53 94.655-52.437 32.357-34.039 47.439-76.564 43.847-123.63-1.786-23.394-6.316-40.323-16.063-60.025-7.891-15.951-17-28.475-30.939-42.533-27.568-27.806-57.091-43.435-93.5-49.497-11.278-1.878-37.208-2.639-48.732-1.431m1518.732-.445c-35.317 3.57-61.587 13.337-87 32.346-48.826 36.524-72.93 88.361-68.451 147.214 1.695 22.276 6.31 39.562 15.575 58.346 7.811 15.833 16.87 28.011 32.368 43.508 15.963 15.964 27.712 24.609 45.508 33.485 24.832 12.385 47.304 17.479 77.199 17.499 39.343.026 74.595-11.848 104.411-35.17 18.754-14.669 39.553-39.326 49.059-58.158 12.783-25.322 18.478-55.907 16.002-85.936-3.24-39.294-17.232-70.707-44.068-98.938-26.996-28.399-58.518-45.78-94.081-51.877-11.039-1.893-37.629-3.218-46.522-2.319m1017 .507c-57.813 6.031-107.219 39.229-135.443 91.008-2.216 4.065-4.035 7.729-4.043 8.141s70.666.75 157.053.75h157.068l-.707-2.25c-1.471-4.681-11.016-20.445-17.963-29.667-8.979-11.92-26.026-28.444-38.499-37.317-33.171-23.6-76.577-34.931-117.466-30.665M886.238 1271.045c-15.924 2.852-27.674 9.161-39.768 21.352-15.142 15.264-21.8 31.249-21.702 52.103.08 17.135 3.925 29.18 13.726 43 9.242 13.03 24.951 24.246 39.584 28.262l3.578.982 1.177-12.622c1.99-21.339 2.029-21.14-5.878-29.836-2.608-2.867-5.792-7.367-7.077-10-3.102-6.358-3.735-17.191-1.413-24.181 3.041-9.154 15.357-20.157 19.093-17.057 1.138.944 1.442 4.331 1.442 16.039 0 17.027-.061 16.913 9 16.913 8.918 0 9-.136 9-14.97 0-14.926.782-18.03 4.54-18.03 4.072 0 12.642 9.203 15.395 16.531 4.414 11.75 1.627 24.855-7.047 33.138-2.207 2.107-5.192 5.812-6.634 8.233l-2.622 4.401 1.067 15.399c.587 8.469 1.312 15.642 1.61 15.94s3.164-.214 6.367-1.14c24.506-7.083 45.062-28.865 51.436-54.502 1.972-7.934 1.745-26.959-.417-35-6.962-25.883-27.598-46.647-53.195-53.523-7.277-1.954-24.055-2.723-31.262-1.432"
+                    data-color="1"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+
+            <div class="page-container">
+              <a href="/" style="text-decoration: none">Home</a>
+              <a href="/service.html" style="text-decoration: none">Service</a>
+              <a href="/faq.html" style="text-decoration: none">FAQ</a>
+              <a href="/contact.html" style="text-decoration: none">Kontakt</a>
+             
+            </div>
+          </div>
+          <div class="get-country-container">
+            <div class="lang-dropdown">
+              <div>
+                <div  onclick="openModal()">
+                 <div class="selected" id="main-div">
+                   <img
+                  src="data:image/png;base64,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"
+                   alt="france-logo"
+                    style="width: 30px; border-radius: 100px"
+                  />
+                  <h4>FR</h4>
+                 </div>
+                   
+                  
+                </div>
+
+                <ul class="lang-menu" id="langMenu" style="list-style: none">
+                  <li class="lang-item" onclick="changeCountry('fr')">
+                    <img
+                                          src="data:image/png;base64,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"
+                      alt="france-log"
+                      style="width: 30px; border-radius: 100px"
+                    />
+                    <h4>FR</h4>
+                  </li>
+                  <li class="lang-item" onclick="changeCountry('de')">
+                    <img
+                      src="data:image/png;base64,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"
+                    alt="germany-log"
+                      style="width: 30px; border-radius: 100px"
+                    />
+                    <h4>DE</h4>
+                  </li>
+                  <li  class="lang-item" onclick="changeCountry('en')">
+                    <img
+                      src="data:image/jpeg;base64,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"
+                      alt="united-kingdom-log"
+                      style="width: 30px; border-radius: 100px"
+                    />
+                    <h4>EN</h4>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <a href="/get-started,html" style="text-decoration: none"
+                ><div class="get-started-container">
+                  <h3>ERSTE SCHRITTE</h3>
+                  <i
+                    class="fa-solid fa-bolt-lightning"
+                    style="font-size: 20px"
+                  ></i></div
+              ></a>
+            </div>
+          </div>
+        </header>
+        <div class="img-solace-2">   
+                     <svg
+                preserveAspectRatio="xMidYMid meet"
+                data-bbox="600.128 425.371 5499.682 1399.749"
+                viewBox="600.128 425.371 5499.682 1399.749"
+                height="400"
+                width="1000"
+                xmlns="http://www.w3.org/2000/svg"
+                data-type="color"
+                role="presentation"
+                aria-hidden="true"
+                aria-label=""
+                wixshapeid="9f6abc_c02543a9276c4254b762fe49e1f75fe5.svg"
+              >
+                <g>
+                  <path
+                    fill-rule="evenodd"
+                    fill="#fcfcfc"
+                    d="M1252 426.038c-136.169 10.205-262.527 56.954-369.577 136.735-156.816 116.87-256.696 290.446-278.349 483.727-3.535 31.556-4.364 51.416-3.77 90.344.762 49.939 3.74 79.038 12.81 125.156 19.821 100.779 63.264 198.349 125.34 281.5 116.376 155.887 291.403 256.416 483.046 277.444 53.742 5.897 114.566 5.534 166-.991 157.449-19.973 303.432-92.545 413.502-205.563 118.488-121.662 187.05-276.277 198.097-446.734 2.353-36.318.327-95.585-4.57-133.656-15.056-117.052-61.392-231.43-132.302-326.577-93.026-124.822-223.07-214.638-371.244-256.403-41.296-11.64-80.254-18.878-127.483-23.683-17.518-1.783-93.269-2.665-111.5-1.299m1362.5 300.514c-50.923 6.856-96.91 32.66-131.073 73.549-42.294 50.619-55.391 120.953-34.337 184.399 14.779 44.535 45.302 83.2 85.102 107.803 4.019 2.485 44.883 27.52 90.808 55.634s87.058 53.914 91.406 57.332c18.166 14.283 30.038 33.623 34.822 56.726 2.896 13.99 2.116 37.742-1.659 50.505-11.05 37.354-39.613 65.149-77.292 75.213-8.749 2.337-11.617 2.614-27.277 2.634-15.806.021-18.446-.232-27.277-2.611-39.216-10.567-69.731-40.571-79.897-78.561-1.549-5.789-2.087-11.052-2.19-21.419-.075-7.559-.361-13.747-.636-13.75-1.357-.016-133.629 44.363-134.436 45.105-2.333 2.146 6.113 35.411 13.951 54.946 27.547 68.659 92.478 124.937 165.504 143.448 23.194 5.879 33.187 6.948 64.981 6.948 32.446 0 41.523-1.013 66.271-7.394 76.346-19.685 144.001-82.487 168.12-156.059 8.261-25.199 11.792-48.106 11.792-76.5.001-21.044-2.112-38.122-7.184-58.073-8.407-33.069-24.416-64.846-46.312-91.927-9.514-11.767-29.658-31.036-41.903-40.083-5.893-4.354-52.463-33.342-103.488-64.417-103.025-62.743-101.853-61.921-108.617-76.142-1.925-4.047-4.075-10.058-4.777-13.358-1.849-8.684-1.604-24.695.496-32.42 10.978-40.39 57.213-60.895 94.746-42.02 12.82 6.448 22.573 16.045 29.918 29.44 1.809 3.3 3.352 6.104 3.428 6.231.2.333 128.67-42.557 129.27-43.158.724-.724-3.28-10.459-9.321-22.66-29.85-60.282-88.966-101.281-158.413-109.866-11.533-1.425-42.302-1.14-54.526.505m1005.756 312.198.284 313.75 2.778 12.5c8.984 40.424 25.812 71.234 54.638 100.034 33.304 33.274 71.729 52.163 119.044 58.517 6.74.905 19.901 1.417 36.75 1.429l26.25.02v-133.841l-23.75-.378c-22.562-.359-24.15-.512-31.75-3.054-20.83-6.967-36.914-22.666-43.776-42.727l-2.224-6.5-.258-306.75-.258-306.75h-138.012zM824.247 976.213l.253 139.212 235 149.827c129.25 82.405 236.237 150.496 237.75 151.313l2.75 1.486-.008-139.275-.007-139.276-237.376-151.25C932.052 905.063 824.954 837 824.613 837s-.506 62.646-.366 139.213m476 0 .253 139.212 235 149.827c129.25 82.405 236.237 150.496 237.75 151.313l2.75 1.486-.009-139.275-.009-139.276-237.372-151.25C1408.056 905.063 1300.959 837 1300.616 837s-.509 62.646-.369 139.213M3226.5 926.058c-49.301 5.009-91.868 18.713-130 41.853-61.542 37.346-110.298 96.618-131.815 160.247-20.611 60.951-20.747 132.419-.364 192.342 14.723 43.286 36.11 76.908 71.644 112.635 20.394 20.503 32.655 30.699 53.032 44.1 39.063 25.691 83.327 41.109 133.003 46.33 21.872 2.298 64.698 1.532 84.5-1.511 69.971-10.756 125.849-40.188 177.179-93.323 45.813-47.424 71.965-101.978 79.956-166.793 1.994-16.17 2.284-54.634.525-69.438-8.349-70.24-35.893-127.18-85.644-177.046-49.991-50.107-106.875-78.312-177.516-88.02-13.637-1.874-60.99-2.749-74.5-1.376m956.5-.395c-26.858 2.633-44.066 5.687-63.588 11.288-48.254 13.845-90.677 38.815-128.28 75.506-20.123 19.634-34.692 37.264-47.83 57.878-7.86 12.333-20.874 38.571-25.804 52.025-23.347 63.713-23.343 141.757.012 205.28 5.87 15.967 18.771 41.104 28.82 56.157 12.599 18.872 24.192 32.831 41.804 50.334 54.79 54.45 115.274 83.068 190.108 89.949 19.24 1.769 61.575.679 79.258-2.041 35.948-5.529 63.161-14.182 93.991-29.887 15.579-7.935 35.944-20.917 48.009-30.604 10.949-8.791 29.305-25.566 33.689-30.788l3.98-4.739-56.781-37.617c-31.23-20.69-57.285-37.811-57.901-38.047-.616-.237-2.89.999-5.053 2.745-11.702 9.447-31.262 20.675-46.687 26.798-32.172 12.772-76.663 14.569-111.509 4.505-53.086-15.333-99.945-61.171-114.755-112.255-4.797-16.544-5.881-25.202-5.907-47.15-.02-17.38.321-22.224 2.245-31.828 4.424-22.087 11.871-40.086 24.335-58.823 9.852-14.809 31.991-36.986 47.138-47.218 18.284-12.351 38.517-21.02 58.602-25.107 51.177-10.415 102.843 1.005 143.015 31.612 3.873 2.95 7.445 5.364 7.938 5.364.735 0 113.532-74.18 115.151-75.729.275-.263-5.386-6.169-12.58-13.125-51.857-50.137-113.405-77.998-185.724-84.071-11.671-.98-47.218-1.243-55.696-.412m563-.046c-77.827 6.933-140.422 35.845-194.551 89.861-50.173 50.069-77.931 105.906-85.883 172.759-4.171 35.067-2.479 70.011 5.009 103.479 5.336 23.845 11.745 41.73 22.86 63.794 15.036 29.849 33.789 54.822 61.192 81.49 26.441 25.731 50.582 43.128 79.75 57.471 20.635 10.146 36.618 15.987 58.623 21.422 25.914 6.401 40.437 8.218 70.555 8.826 27.605.558 40.946-.263 61.945-3.808 37.498-6.331 77.517-21.302 109-40.775l8-4.948.267 24.906.267 24.906H5081l-.01-156.25c-.007-95.266-.4-160.934-1.009-168.25-6.011-72.219-34.412-133.019-86.437-185.044-49.439-49.439-107.556-78.238-177.544-87.978-11.038-1.536-59.258-2.818-70-1.861m590 .903c-48.13 5.973-89.855 27.369-124.922 64.057-32.506 34.011-49.141 71.294-53.059 118.923-.606 7.366-.993 89.906-1.003 213.75L5157 1525h139v-205.106c0-184.113.162-205.732 1.588-211.233 4.6-17.754 17.555-33.841 34.215-42.489 14.079-7.307 15.103-7.447 57.891-7.907l38.194-.411 1.518-4.677c5.816-17.92 39.594-126.452 39.594-127.22 0-1.54-120.149-1.032-133 .563m425.5-.406c-73.142 6.855-135.298 35.402-186.852 85.818-52.657 51.493-81.8 110.634-89.224 181.068-1.246 11.822-1.508 21.196-1.103 39.5.738 33.391 4.297 55.7 13.39 83.939 14.296 44.396 37.844 82.067 73.791 118.047 49.528 49.572 103.491 77.039 171.998 87.547 19.89 3.051 62.723 3.829 84.5 1.536 59.452-6.263 112.285-28.012 158-65.044 13.064-10.582 34.357-31.138 33.572-32.409-.287-.465-26.208-17.85-57.601-38.635l-57.079-37.791-2.696 2.144c-7.467 5.937-24.615 16.86-33.351 21.244-18.008 9.037-33.546 13.806-53.507 16.422-65.173 8.544-130.688-20.451-166.078-73.5-4.387-6.576-12.26-21.009-12.26-22.475 0-.289 102.535-.525 227.855-.525h227.856l1.652-7.75c3.814-17.881 4.837-28.178 5.344-53.75.717-36.204-2.21-60.241-11.094-91.109-14.063-48.857-45.063-97.833-85.113-134.468-52.147-47.7-110.673-73.456-181.5-79.874-13.285-1.204-47.353-1.167-60.5.065m-2522.732 132.925c-29.363 3.079-56.11 13.052-79.768 29.742-12.231 8.629-34.498 30.875-43.26 43.219-7.733 10.895-17.486 29.864-21.291 41.411-13.284 40.313-10.139 86.564 8.382 123.253 10.053 19.917 32.637 46.041 53.169 61.505 19.657 14.806 45.225 25.806 71 30.545 13.546 2.491 48.518 2.423 62.5-.122 36.785-6.694 67.177-23.53 94.655-52.437 32.357-34.039 47.439-76.564 43.847-123.63-1.786-23.394-6.316-40.323-16.063-60.025-7.891-15.951-17-28.475-30.939-42.533-27.568-27.806-57.091-43.435-93.5-49.497-11.278-1.878-37.208-2.639-48.732-1.431m1518.732-.445c-35.317 3.57-61.587 13.337-87 32.346-48.826 36.524-72.93 88.361-68.451 147.214 1.695 22.276 6.31 39.562 15.575 58.346 7.811 15.833 16.87 28.011 32.368 43.508 15.963 15.964 27.712 24.609 45.508 33.485 24.832 12.385 47.304 17.479 77.199 17.499 39.343.026 74.595-11.848 104.411-35.17 18.754-14.669 39.553-39.326 49.059-58.158 12.783-25.322 18.478-55.907 16.002-85.936-3.24-39.294-17.232-70.707-44.068-98.938-26.996-28.399-58.518-45.78-94.081-51.877-11.039-1.893-37.629-3.218-46.522-2.319m1017 .507c-57.813 6.031-107.219 39.229-135.443 91.008-2.216 4.065-4.035 7.729-4.043 8.141s70.666.75 157.053.75h157.068l-.707-2.25c-1.471-4.681-11.016-20.445-17.963-29.667-8.979-11.92-26.026-28.444-38.499-37.317-33.171-23.6-76.577-34.931-117.466-30.665M886.238 1271.045c-15.924 2.852-27.674 9.161-39.768 21.352-15.142 15.264-21.8 31.249-21.702 52.103.08 17.135 3.925 29.18 13.726 43 9.242 13.03 24.951 24.246 39.584 28.262l3.578.982 1.177-12.622c1.99-21.339 2.029-21.14-5.878-29.836-2.608-2.867-5.792-7.367-7.077-10-3.102-6.358-3.735-17.191-1.413-24.181 3.041-9.154 15.357-20.157 19.093-17.057 1.138.944 1.442 4.331 1.442 16.039 0 17.027-.061 16.913 9 16.913 8.918 0 9-.136 9-14.97 0-14.926.782-18.03 4.54-18.03 4.072 0 12.642 9.203 15.395 16.531 4.414 11.75 1.627 24.855-7.047 33.138-2.207 2.107-5.192 5.812-6.634 8.233l-2.622 4.401 1.067 15.399c.587 8.469 1.312 15.642 1.61 15.94s3.164-.214 6.367-1.14c24.506-7.083 45.062-28.865 51.436-54.502 1.972-7.934 1.745-26.959-.417-35-6.962-25.883-27.598-46.647-53.195-53.523-7.277-1.954-24.055-2.723-31.262-1.432"
+                    data-color="1"
+                  ></path>
+                </g>
+              </svg>
+            </div> 
+             <div class="optimize">
+                <div class="optima-text">
+                    <h2>Optimieren Sie die Leistung Ihrer Solarmodule mit 
+                        <span style="color: yellow;">dem fachmännischen Wartungsservice von Solcare.</span></h2>
+                </div>
+                <div class="percentage-container">
+                    <div class="circle-percent">
+                        <div class="inner-cicrle">
+                            <div>
+                                <h1>76%</h1>
+                            </div>
+
+                        </div>
+                        
+                    </div>
+                    <div class="percentage-text">
+                        <h2>Optimieren Sie die Leistung und Lebensdauer Ihrer Solarmodule mit den professionellen Wartungsdiensten von Solcare</h2>
+
+                    </div>
+
+                </div>
+
+            </div> 
+             <div class="workers-container"> 
+               <div class="loyal-customer">
+                <div class="our-customer">
+                  <h3>Unsere Kunden sind uns treu.
+                  </h3>
+                  <a href="see-now.html" style="color: yellow;"><h4 >JETZT ANSHEN</h4></a>
+
+                </div>
+                <img src="https://static.wixstatic.com/media/9f6abc_1e9d16b7671142638deb3f455ab4e509~mv2.png/v1/fill/w_261,h_239,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/GettyImages-1823979425_b.png" alt="getty-img" 
+                style="margin-bottom: -20px; margin-left: -40px;">
+                <div class="loyal-num">
+                  <div style="margin-left: 20px;"><i class="fa-regular fa-star" style="background-color: yellow; border-radius: 100px;"></i></div>
+                  <h2 style="color: white;">4.8</h2>
+
+
+                </div>
+                    
+               </div>
+               <div class="clean-panel">
+                <div class="clean-text">
+                  <h1>Reinigung<br/> Ihrer<br/> Paneele</h1>
+                </div>
+                
+               </div>
+               <div class="repair-panel">
+                <div class="repair-text">
+                  <h1>Reparatur Ihrer Paneele</h1>
+
+                </div>
+
+               </div>
+
+            </div>
+
+            
+    </section>
+    <div class="about-solace">
+      <section class="inner-about-container">
+        <div class="about-text">
+          <h1>Über Solcare</h1>
+          <p style="font-size: 25px;">Bei Solcare sind wir auf die professionelle Wartung von Solarmodulen spezialisiert und sorgen so für eine optimale Leistung Ihres Systems und verlängern gleichzeitig seine Lebensdauer. Mit fachmännischer Wartung und nachhaltigen Lösungen helfen wir Ihnen, das Beste aus Ihrer Solarinvestition herauszuholen.</p>
+
+        </div>
+        
+        <div class="about-cards-con">
+          <div class="the-cards">
+            <div style="display: flex; justify-content: flex-end; margin-top: 20px; margin-bottom: 40px;">
+              <p>1/4</p>
+            </div>
+            <div class="brightness">
+                <i class="fa-regular fa-sun" style="font-size: 50px;"></i>
+              <h2>Vue d'ensemble de Solcare</h2>
+            </div>
+            <div class="the-card-para">
+              <p>
+                Solcare propose des services de maintenances 
+                solaire haut de gamme, incluant le nettoyage,
+                 les inspections et le suivi des performances.
+                  Notre équipe d'experts veille à ce que vos 
+                panneaux restent propres et fonctionnent à leur capacité maximale.
+              </p>
+            </div>
+          </div>
+
+           <div class="the-cards">
+            <div style="display: flex; justify-content: flex-end; margin-top: 20px; margin-bottom: 40px;">
+              <p>2/4</p>
+            </div>
+            <div class="brightness">
+                  <i class="fa-solid fa-wrench" style="font-size: 40px;"></i>
+              <h2>L'importance d'un Entretien Régulier</h2>
+            </div>
+            <div class="the-card-para">
+              <p>
+               La poussière, la saleté et l'accumulation environmentale peuvent réduire l'efficacité énergétique jusqu'à 30%. Un nettoyage et des inspections professionnels réguliers permettent d'éviter les pertes de puissance et de maintenir vos économies d'énergie.
+
+
+              </p>
+            </div>
+          </div>
+           <div class="the-cards">
+            <div style="display: flex; justify-content: flex-end; margin-top: 20px; margin-bottom: 40px;">
+              <p>3/4</p>
+            </div>
+            <div class="brightness">
+                <i class="fa-regular fa-comment-dots" style="font-size: 50px;"></i>
+              <h2>Assistance d'Experts et Surveillance Alimentée par IA</h2>
+            </div>
+            <div class="the-card-para">
+              <p>
+               Notre équipe d'experts et de diagnostiqueurs, basés sur l'IA fournit une surveillance en temps réel, des évaluations rapides et des solutions de maintenance proactives pour détecter et résoudre les problèmes potentiels avant qu'ils n'affectent les performances.
+
+              </p>
+            </div>
+          </div>
+           <div class="the-cards">
+            <div style="display: flex; justify-content: flex-end; margin-top: 20px; margin-bottom: 40px;">
+              <p>4/4</p>
+            </div>
+            <div class="brightness">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQaWIYBusM0WI8uWO4m4wvaOCJqj1SkoptTw&s" alt=" brightness" style="width: 40px;border-radius: 100px;">
+              <h2>Des Solutions Durables et Rentables</h2>
+            </div>
+            <div class="the-card-para">
+              <p style="font-size: 30px;">
+                Solcare propose des services de maintenances 
+                solaire haut de gamme, incluant le nettoyage,
+                 les inspections et le suivi des performances.
+                  Notre équipe d'experts veille à ce que vos 
+                panneaux restent propres et fonctionnent à leur capacité maximale.
+              </p>
+            </div>
+          </div>
+        </div>
+
+
+      </section>
+
+
+    </div>
+    <div class="gallery-section">
+      <div class="service-wrap" >
+        <div class="our-service">
+          <h3>Unsere Dienste</h3>
+        </div>
+        <div class="service-head">
+          <h1>Spitzentechnologie für die Wartung 
+            und Instandhaltung von Panels</h1>
+
+        </div>
+
+      </div>
+      <div style="width: 85%; " >
+          <div class="maintainance-container">
+            <div class="panel-container">
+              <img src="https://static.wixstatic.com/media/9f6abc_1239ba9451d84f8b9189d868d2235511~mv2.jpg/v1/fill/w_313,h_237,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/GettyImages-1823979425_b.jpg" alt="solar-panel" style="border-radius: 50px;">
+              <div class="card-content">
+                <h2>Ökologische Reinigung</h2>
+                <p style="font-family: 20px;" >Halten Sie Ihre Paneele makellos sauber,
+                   um maximale Effizienz zu erzielen.</p>
+              </div>
+
+            </div>
+            <div class="contractor-container">
+              <div class="contractor-content">
+                <h1>Präzisionsinspektion und -diagnose</h1>
+                <p style="font-weight: 20px;">Früherkennung für langfristige Einsparungen</p>
+              </div>
+            </div>
+            <div style="margin-top: auto; margin-left: -80px;">
+            <a href="arrow.html" style="text-decoration: none;">
+              <div  class="arrow">
+                <i class="fa-solid fa-arrow-down " style="transform: rotate(270deg); color:white ;">
+
+                </i></div></a>
+            </div>
+            <div class="optimal-con">
+              <div style="margin-right: 90px;">
+              <div style="color: white; width: 50px; display: flex; text-align: center;" >
+                <h1>Optimierte Leistung</h1>
+              </div>
+              </div>
+              <p style="width: 270px; display: flex;text-align: center;">Verbessern Sie Ihre
+                 Solarproduktion wie nie zuvor</p>
+                 <a href="/mehr.html" style="text-decoration: none;">
+                 <div class="mehr-btn">
+                  <p style="color: black;">Mehr</p>
+                  <div class="arrow-2"><i class="fa-solid fa-arrow-down" style="color: white; transform: rotate(225deg);"></i></div>
+                 </div>
+                 </a>
+
+
+            </div>
+            <div >
+
+            </div>
+            
+          </div >
+          <div class="maintainance-container-2">
+            <div class="maintenance-content">
+              <img src="https://static.wixstatic.com/media/9f6abc_2ef8573518864cd8b85f67e49fe43192~mv2.jpg/v1/fill/w_259,h_362,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Maintenance%20et%20R%C3%A9parations%20Proactives.jpg" alt="maintenance worker" style="border-radius: 50px;">
+              <div style="display: flex; flex-direction: column;text-align: center; gap: 20px;justify-content: center; align-items: center; ">
+                <div style="width:200px ;">
+                  <h1>Proaktive Wartung und Reparaturen</h1>
+                </div>
+                <div style="width: 230px;">
+                  <p style="font-size: 30px;">Verhindern Sie Probleme, bevor sie auftreten</p>
+                </div>
+                <a href="/mehr.html" style="text-decoration: none;">
+                 <div class="mehr-btn">
+                  <p style="color: black;">Mehr</p>
+                  <div class="arrow-2"><i class="fa-solid fa-arrow-down" style="color: white; transform: rotate(225deg);"></i></div>
+                 </div>
+                 </a>
+              </div>
+            </div>
+
+            <div class="maintenance-content">
+              <img src="https://static.wixstatic.com/media/9f6abc_d789a93206aa4ec194cc0684c7b4e69e~mv2.jpg/v1/fill/w_259,h_362,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Solutions%20de%20Batterie%20et%20de%20Stockage.jpg" alt="solar solar-batteries" style="border-radius: 50px;">
+              <div style="display: flex; flex-direction: column;text-align: center; gap: 20px;justify-content: center; align-items: center; ">
+                <div style="width:200px ;">
+                  <h1>Batterie- und Speicherlösungen</h1>
+                </div>
+                <div style="width: 270px;">
+                  <p style="font-size: 30px;">Steigern Sie die Energieverfügbarkeit durch intelligente Speicherung</p>
+                </div>
+                <a href="/mehr.html" style="text-decoration: none;">
+                 <div class="mehr-btn">
+                  <p style="color: black;">Mehr</p>
+                  <div class="arrow-2"><i class="fa-solid fa-arrow-down" style="color: white; transform: rotate(225deg);"></i></div>
+                 </div>
+                 </a>
+              </div>
+            </div>
+
+          </div>
+
+      </div>
+
+    </div>
+    <section class="customers-sec">
+      <div class="kunden-compound">
+      <div class="kunden-enviro">
+        <div class="zeu">
+          <h3>Zeugnis</h3>
+        </div>
+        <div style="width: 350px;">
+          <h1>Was unsere Kunden denken</h1>
+        </div>
+      </div>
+      <div style="width:400px ;">
+        <p style="color: rgba(255, 255, 255, 0.582); font-size: 30px; font-family: 'sans-serif';">Unsere Kunden vertrauen auf die zuverlässige,
+         effiziente und umweltfreundliche Wartung
+          von Solaranlagen durch Solcare.</p>
+      </div>
+      </div>
+      <!-- the parent card will take the width in full 
+       while the customers card will allow over flow to work -->
+      <div class="parent-card">
+        <div class="customers-cards-con">
+        <div class="customers-card">
+          <div class="inner-card">
+            <div class="rank">
+            <div class="star-con">
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+            </div>
+            <div class="star-num">
+              <h3>5.0</h3>
+
+            </div>
+            </div>
+            <h2 style="color: white;">
+              Le service client de Solcare est exceptionnel !
+               Ils sont toujours disponibles pour répondre à 
+               mes questions et me donner des conseils pour optimiser
+                mes panneaux solaires.
+            </h2>
+            <div class="client-parent">
+            <div class="client-profile" >
+              <img src="https://media.istockphoto.com/id/2004891060/photo/busy-mature-professional-business-woman-looking-at-laptop-working-in-office.jpg?s=612x612&w=0&k=20&c=lMpp8UwNY90zcr20ffQyZmk7yeEraYLwZmLyQRmZeuI="
+               style="width: 60px; border-radius: 30px; height: 60px;  ">
+              <div class="profile-text">
+                <h2>Jean-Pierre B.</h2>
+                <p style="color: white;">Propriétaire d’une maison</p>
+              </div>
+            </div>
+            <img src="https://media.istockphoto.com/id/1361763075/vector/double-quotes-symbol-icon-in-line-style-design-for-website-design-app-ui-isolated-on-white.jpg?s=612x612&w=0&k=20&c=qaVXRu_pJ6YTK_7fW6mg-cerTvKhKD7ZMZ8qhd4ujRw=" alt="quotation-mark"
+            style="width: 60px; height: 60px; border-radius: 30px;">
+            </div>
+          </div>
+
+        </div>
+        <div class="customers-card">
+          <div class="inner-card">
+            <div class="rank">
+            <div class="star-con">
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+            </div>
+            <div class="star-num">
+              <h3>5.0</h3>
+
+            </div>
+            </div>
+            <h2 style="color: white;">
+              J’apprécie leur approche proactive et leur technologie de surveillance avancée. Depuis que j’utilise leurs services, mes panneaux fonctionnent à pleine capacité.
+
+
+            </h2>
+            <div class="client-parent">
+            <div class="client-profile" >
+              <img src="https://media.istockphoto.com/id/1040964880/photo/stay-hungry-for-success.jpg?s=612x612&w=0&k=20&c=rA1HTQ_BS1bv1POYCRthD179B3yENJhJITVeJTt_vJg=" alt=""
+               style="width: 60px; border-radius: 30px; height: 60px;  ">
+              <div class="profile-text">
+                <h2>Alan  B.</h2>
+                <p style="color: white;">Entrepreneur</p>
+              </div>
+            </div>
+            <img src="https://media.istockphoto.com/id/1361763075/vector/double-quotes-symbol-icon-in-line-style-design-for-website-design-app-ui-isolated-on-white.jpg?s=612x612&w=0&k=20&c=qaVXRu_pJ6YTK_7fW6mg-cerTvKhKD7ZMZ8qhd4ujRw=" alt="quotation-mark"
+            style="width: 60px; height: 60px; border-radius: 30px;">
+            </div>
+          </div>
+
+        </div>
+        <div class="customers-card">
+          <div class="inner-card">
+            <div class="rank">
+            <div class="star-con">
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+            </div>
+            <div class="star-num">
+              <h3>5.0</h3>
+
+            </div>
+            </div>
+            <h2 style="color: white;">
+              L'équipe de Solcare est très professionnelle. Grâce à leurs inspections régulières, j’ai pu éviter des pannes coûteuses et maximiser la production d’énergie.
+
+
+            </h2>
+            <div class="client-parent">
+            <div class="client-profile" >
+              <img src="https://media.istockphoto.com/id/1469557160/photo/working-from-home-in-the-garden.jpg?s=612x612&w=0&k=20&c=pkROnlJre9DxhEgxEW9t31ootw0MSrsezZJM-SiEfas= " alt=" informatician"
+               style="width: 60px; border-radius: 30px; height: 60px;  ">
+              <div class="profile-text">
+                <h2>Jean-Pierre B.</h2>
+                <p style="color: white;">Informaticien</p>
+              </div>
+            </div>
+            <img src="https://media.istockphoto.com/id/1361763075/vector/double-quotes-symbol-icon-in-line-style-design-for-website-design-app-ui-isolated-on-white.jpg?s=612x612&w=0&k=20&c=qaVXRu_pJ6YTK_7fW6mg-cerTvKhKD7ZMZ8qhd4ujRw=" alt="quotation-mark"
+            style="width: 60px; height: 60px; border-radius: 30px;">
+            </div>
+          </div>
+
+        </div>
+        <div class="customers-card">
+          <div class="inner-card">
+            <div class="rank">
+            <div class="star-con">
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+              <i class="fa-regular fa-star" style="color: white;  border-radius: 100px;"></i>
+            </div>
+            <div class="star-num">
+              <h3>5.0</h3>
+
+            </div>
+            </div>
+            <h2 style="color: white;">
+              Grâce à Solcare, mes panneaux solaires restent toujours en parfait état. Leur service de maintenance est rapide, efficace et respectueux de l’environnement.
+
+
+            </h2>
+            <div class="client-parent">
+            <div class="client-profile" >
+              <img src="https://media.istockphoto.com/id/1287520097/photo/portrait-of-positive-caucasian-businesswoman-sitting-on-high-chair-with-folder-pad-against.jpg?s=612x612&w=0&k=20&c=t_raYcArtIzkDApybRqCvx1y5Jn8HmMmchjcrB8Nino=" alt=""
+               style="width: 60px; border-radius: 30px; height: 60px;  ">
+              <div class="profile-text">
+                <h2>Françoise B.</h2>
+                <p style="color: white;">Propriétaire</p>
+              </div>
+            </div>
+            <img src="https://media.istockphoto.com/id/1361763075/vector/double-quotes-symbol-icon-in-line-style-design-for-website-design-app-ui-isolated-on-white.jpg?s=612x612&w=0&k=20&c=qaVXRu_pJ6YTK_7fW6mg-cerTvKhKD7ZMZ8qhd4ujRw=" alt="quotation-mark"
+            style="width: 60px; height: 60px; border-radius: 30px;">
+            </div>
+          </div>
+
+        </div>
+
+
+      </div>
+
+      </div>
+    </section>
+      
+        <div class="last-content">
+        <div class="last-header">
+            <h1>Maximieren Sie
+noch heute Ihre Solareffizienz</h1>
+
+        </div>
+        <div class="social-medias">
+            <div class="media">
+              <i class="fa-brands fa-facebook fa-user fa-2x" ></i>
+            </div>
+            <div class="media">
+              <i class="fa-regular fa-envelope fa-user fa-2x"></i>
+            </div>
+            <div class="media">
+              <i class="fa-brands fa-instagram fa-user fa-2x"></i>
+            </div>
+            <div class="media">
+              <i class="fa-brands fa-linkedin fa-user fa-2x"></i>
+            </div>
+
+
+        </div>
+        <a href="kontact.html" style="text-decoration: none; z-index: 1000;" ><button class="konta-btn" style=" display: flex; text-align: center; align-items: center; font-size: 20px ;border-radius: 30px; justify-content: flex-end; font-family: 'sans-serif' ; width:310px; border-style: none; gap: 20px;">Kontaktieren Sie uns jetzt <div>
+          <i class="fa-solid fa-arrow-right"></i></div></button></a>
+        </div>
+        <div class="solace">
+          <h1 class="solace-text">Solcare</h1>
+        </div>
+        <div class="the-end">
+          <div  style="display: flex; align-items: center;text-align: center; gap: 10px;">
+            <div class="company-name">
+              <i class="fa-regular fa-copyright"></i>
+              <h3>SOLCARE2025</h3>
+
+            </div>
+            <!-- <div class="made-by">
+              <p style="font-family: 'sans-serif';">Made by</p>
+              <div class="insync">
+                <i class="fa-solid fa-0"></i>
+                <h3>INSYNC</h3>
+                  
+
+              </div>
+            </div> -->
+
+          </div>
+          <div class="impresum">
+            <a href="/index.html">Impressum</a>
+            <a href="/index.html">Datenschutzrichtlinie</a>
+            <a href="/index.html">Datenschutzrichtlinie</a>
+
+          </div>
+
+        </div>
+
+    <script>
+         let isOpen = true
+
+      const openModal = ()=>{
+        if(isOpen){
+          document.getElementById('langMenu').style.display = 'block'
+          isOpen = false
+        }else{
+          isOpen = true
+          document.getElementById('langMenu').style.display = 'none'
+        }
+      }
+
+     
+
+      const changeCountry = (country)=>{
+        if(country === 'fr'){
+          document.getElementById('main-div').innerHTML = `
+            <img
+                    src="/france-logo.png"
+                    alt="france-logo"
+                    style="width: 30px; border-radius: 100px"
+                  />
+                  <h4>FR</h4>`
+        }else if (country === 'en'){
+           document.getElementById('main-div').innerHTML = `
+            <img
+                    src="/uk-logo.png"
+                    alt="uk-logo"
+                    style="width: 30px; border-radius: 100px"
+                  />
+                  <h4>EN</h4>`
+        }else if(country === 'de'){
+           document.getElementById('main-div').innerHTML = `
+            <img
+                    src="/germany-logo.png"
+                    alt="germany-logo"
+                    style="width: 30px; border-radius: 100px"
+                  />
+                  <h4>DE</h4>`
+        }else{
+            document.getElementById('main-div').innerHTML = `
+            <img
+                    src="/france-logo.png"
+                    alt="france-logo"
+                    style="width: 30px; border-radius: 100px"
+                  />
+                  <h4>FR</h4>`
+        }
+openModal()
+      }
+
+
+
+     
+document.addEventListener('DOMContentLoaded', function() {
+    const cardsContainer = document.querySelector('.customers-cards-con');
+    const cards = Array.from(cardsContainer.children);
+    
+    // Clone all cards and append them for seamless infinite loop
+    cards.forEach(card => {
+        const clone = card.cloneNode(true);
+        cardsContainer.appendChild(clone);
+    });
+});
+
+    </script>
+
+</body>
+</html>
